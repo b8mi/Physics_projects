@@ -1,122 +1,171 @@
-
 # Python Physics Projects
 
 (-_-)
 
-My two interactive Python projects that I built to explore physics visually: **reflection in mirrors** and **vector addition**. Both of these use Tkinter, so they can be run as normal desktop applications without requiring an internet browser or online service.
+Two interactive Python projects I created to explore physics through visual simulations: **mirror reflection** and **vector addition**.
 
-| Project | What it investigates | Interface |
-| --- | --- | --- |
-| [Mirror and Ray Diagram Simulator](physics%20mirror%20school%20project.py) | Concave and plane mirrors, reflected rays, image formation | Desktop GUI |
+Both programs use Tkinter and run locally as desktop applications without requiring an internet connection or browser.
+
+## Projects
+
+| Project | Topics | Interface |
+|---|---|---|
+| [Mirror and Ray Diagram Simulator](physics%20mirror%20school%20project.py) | Concave mirrors, plane mirrors, ray reflection, and image formation | Desktop GUI |
 | [Vector Addition Visualizer](physics%20vectors%20school%20project.py) | Vector components, resultant magnitude, and direction | Desktop GUI |
 
-## Getting started
+## Requirements
 
-Install **Python 3** with Tkinter available, then download or clone this repository. Run any of the programs from the directory where you saved the files:
+- Python 3
+- Tkinter
+
+Both programs rely entirely on Python's standard library, including `tkinter` and `math`. The mirror simulator also uses `sys` and `traceback`.
+
+No external Python packages or `requirements.txt` are needed. Some Linux distributions may require installing Tkinter separately through the `python3-tk` package.
+
+## Running the Programs
+
+Download or clone the repository, open the project directory, and run either script:
 
 ```bash
 python "physics mirror school project.py"
+```
+
+```bash
 python "physics vectors school project.py"
 ```
 
-On Windows, you can also run `py` instead of `python`. Both scripts use Python's standard library (`tkinter` and `math`; the mirror tool uses `sys` and `traceback` as well). **There is no `requirements.txt` to install.** Some Linux distributions require you to install Tkinter separately (generally `python3-tk`).
+Windows users can also use `py` instead of `python`.
 
 ---
 
 ## 1. Mirror and Ray Diagram Simulator
 
-**File:** [`physics mirror school project.py`](physics%20mirror%20school%20project.py)
+**Source:** [`physics mirror school project.py`](physics%20mirror%20school%20project.py)
 
-This interactive project allows you to move the object and observe the reflection of the rays on a **concave** or **plane** mirror. The large black area depicts the mirror, rays, and image location, while the smaller preview shows the image orientation and magnification.
+An interactive simulator for exploring how light reflects from **concave** and **plane** mirrors. The main canvas displays the mirror, light rays, and image position, while a separate preview illustrates image orientation and magnification.
 
-### What you can do
+### Features
 
-- Toggle between concave and plane mirror settings.
-- Drag the **Do** (Object Distance) slider to move the object.
-- Adjust the mirror's displayed **Height** and add **Extra rays**.
-- Observe the paths of the reflected rays and the locations of the focal point and center, where relevant.
-- Read the focal length, object distance, and image distance from the interface.
-- Compare the ray diagram to the magnification preview.
+- Switch between concave and plane mirrors.
+- Move the object using the **Do** (Object Distance) slider.
+- Modify the displayed mirror **Height**.
+- Add additional reflected rays using **Extra rays**.
+- View the focal point and center of curvature where applicable.
+- Display focal length, object distance, and image distance.
+- Observe changes in image orientation and magnification.
 
-### How to use
+### Usage
 
-1. Run `python "physics mirror school project.py"`.
-2. Select **concave** or **plane** from the menu.
-3. Change **Do** to move the object.
-4. Adjust **Height** and **Extra rays** to explore the diagram.
-5. Observe how the drawn rays and computed image change.
+1. Launch the mirror simulator.
+2. Choose either **concave** or **plane** mirror mode.
+3. Adjust **Do** to change the object's position.
+4. Modify **Height** and **Extra rays** as needed.
+5. Observe how the ray diagram and calculated image respond.
 
-### What the simulator looks like
+### Screenshots
 
-**Concave mirror:** The reflected rays, focal point (F), center of curvature (C), and calculated image are shown. The preview on the right shows the orientation of the image and its magnification.
+#### Concave mirror
+
+The diagram displays reflected rays, the focal point (F), center of curvature (C), and the calculated image. The right-hand preview illustrates image orientation and magnification.
 
 ![Concave mirror ray diagram and controls](screenshots/concave-mirror.png)
 
-**Plane mirror:** The diagram demonstrates the incident and reflected rays and the lines of their respective extensions toward a virtual image situated behind the mirror.
+#### Plane mirror
+
+The incident rays, reflected rays, and their extensions demonstrate the formation of a virtual image behind the mirror.
 
 ![Plane mirror ray diagram and controls](screenshots/plane-mirror.png)
 
-### Physics notes
+### Physics Behind the Simulator
 
-For the concave mirror, the script assumes a fixed radius (R) and uses the mirror equation **1/f = 1/Do + 1/Di**, with **f = R/2**. The sign and position of the image change depending on the object distance. The plane mirror mode considers the image virtual, at the corresponding distance behind the mirror.
+The concave mirror uses a fixed radius of curvature (R) and the following equations:
 
-This is a classroom-style visualizer, not a full optical ray-tracing engine. Some of the drawn rays are constructions, and extreme settings may cause portions of the diagram to extend outside the canvas.
+- **1/f = 1/Do + 1/Di**
+- **f = R/2**
+
+The image position and sign depend on the object's distance from the mirror.
+
+In plane mirror mode, the virtual image forms at the corresponding distance behind the mirror.
+
+The program is intended as an educational visualizer rather than a complete optical ray-tracing engine. Some rays are diagram constructions, and extreme values may extend beyond the visible canvas.
 
 ---
 
 ## 2. Vector Addition Visualizer
 
-**File:** [`physics vectors school project.py`](physics%20vectors%20school%20project.py)
+**Source:** [`physics vectors school project.py`](physics%20vectors%20school%20project.py)
 
-Input magnitudes and angles of multiple vectors to graph them and see their decomposed horizontal and vertical components. The tool sums these components to calculate the overall magnitude and angle of the resultant vector.
+A graphical tool for entering, plotting, and adding multiple vectors. Each vector is separated into horizontal and vertical components, which are then combined to determine the resultant magnitude and direction.
 
-### What you can do
+### Features
 
-- Choose how many vectors to enter.
-- Input the magnitude of each vector (labeled **speed** in the app) and its angle in degrees.
-- Illustrate the individual vectors on a coordinate grid, starting from the origin.
-- Calculate the sum of the horizontal (**Rx**) and vertical (**Ry**) components.
-- Display the resultant magnitude and direction, alongside a line drawn in the opposite direction.
-- Clear the data to start again.
+- Specify the number of vectors.
+- Enter each vector's magnitude (labeled **speed**) and angle in degrees.
+- Plot individual vectors from the origin on a coordinate grid.
+- Calculate the total horizontal (**Rx**) and vertical (**Ry**) components.
+- Display the resultant magnitude and direction.
+- Draw an additional line in the opposite direction.
+- Clear the workspace and enter a new set of vectors.
 
-### How to use
+### Usage
 
-1. Run `python "physics vectors school project.py"`.
-2. Enter the **number of vectors** and click on **Submit**.
-3. In the following window, type in the **speed/magnitude** and **angle** of each vector.
-4. Continue until all vectors are entered.
-5. Analyze the grid, the resultant arrows, and the result window. Select **Clear** to reset.
+1. Launch the vector visualizer.
+2. Enter the number of vectors and press **Submit**.
+3. Provide the magnitude and angle of each vector in the input window.
+4. Repeat until every vector has been entered.
+5. Examine the completed graph and calculated results.
+6. Select **Clear** to reset the program.
 
-### What the vector tool looks like
+### Screenshots
 
-**1. Fill in each vector:** The properties window requires you to fill in the magnitude (labeled speed in this case) and its angle.
+#### Entering vector properties
+
+Enter the magnitude and angle of each vector through the input window. Magnitude is labeled as speed within the application.
 
 ![Vector magnitude and angle input window](screenshots/vector-inputs.png)
 
-**2. Watch the graph build:** Each new vector you add causes another line to appear on the coordinate grid. In this screenshot, the graph is shown while the fourth vector is being entered.
+#### Building the graph
+
+Vectors appear on the coordinate grid as they are entered. The screenshot below shows the graph during the entry of the fourth vector.
 
 ![Vector graph during entry of the fourth vector](screenshots/vector-entry-and-graph.png)
 
-**3. View the calculated result:** The resultant magnitude and angles are displayed along with the finished graph after the last vector.
+#### Viewing the results
+
+After entering all vectors, the application displays the completed graph alongside the calculated resultant magnitude and angles.
 
 ![Vector resultant magnitude and angles result window](screenshots/vector-result.png)
 
-### Physics notes and limitations
+### Calculations
 
-The calculation breaks each vector into horizontal and vertical components using **x = magnitude × cos(angle)** and **y = magnitude × sin(angle)**. It then adds the components and uses **R = √(Rx² + Ry²)** and **atan2(Ry, Rx)** to calculate the resultant magnitude and direction.
+Each vector is separated into two components:
 
-The current input validation only accepts **whole-number, nonnegative values** for the magnitudes and angles. As such, negative angles and decimal inputs are rejected. The interface also reports an angle offset by 180°, so pay attention to which arrow and direction you are considering.
+- **x = magnitude × cos(angle)**
+- **y = magnitude × sin(angle)**
 
-This project is educational, not a precision measurement tool.
+The components are added together to obtain Rx and Ry.
+
+The resultant magnitude and direction are calculated using:
+
+- **R = √(Rx² + Ry²)**
+- **Direction = atan2(Ry, Rx)**
+
+### Limitations
+
+The current input validation accepts only nonnegative whole numbers for magnitudes and angles. Decimal values and negative angles are not supported.
+
+The results also include an angle offset by 180°, so make sure to distinguish between the displayed arrows and their directions.
+
+The application is designed for educational purposes rather than precision measurements.
 
 ---
 
-## About these projects
+## About
 
-I created these programs just to play around with physics in something other than the static diagrams in our textbooks. Moving a slider or putting in a few more vectors makes it much easier to relate the equations to what you see on the screen.
+I built these projects to experiment with physics beyond the static diagrams in our textbooks. Being able to move objects, adjust values, and add vectors makes it easier to understand how the equations relate to their graphical representations.
 
-They are kept in separate files so you can open, study, or change either project without having to open the other one. Both programs run locally once you have Python/Tkinter set up.
+The programs are completely independent, allowing either script to be launched, studied, or modified separately.
 
 ## License
 
-A license has not been specified for this repository yet. Add a `LICENSE` file if you want to specify the reuse and distribution rights of your project.
+No license has been specified for this repository yet. A `LICENSE` file can be added to define reuse and distribution permissions.
