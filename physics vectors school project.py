@@ -18,28 +18,6 @@ def center_windows(window, width, height, x_pos, y_pos):
     window.geometry(f"{width}x{height}+{x_coordinate}+{y_coordinate}")
 
 
-def draw_grid():
-    for i in range(0, canvas_height, 20):
-        color = "black" if i == canvas_height // 2 else "lightgray"
-        canvas.create_line(0, i, canvas_width, i, fill=color)
-
-    for i in range(0, canvas_width, 20):
-        color = "black" if i == canvas_width // 2 else "lightgray"
-        canvas.create_line(i, 0, i, canvas_height, fill=color)
-
-
-def clear_data():
-    angle.clear()
-    speed.clear()
-    cos_vector.clear()
-    sin_vector.clear()
-    ry.clear()
-    rx.clear()
-
-    canvas.delete("all")
-    draw_grid()
-
-
 def show_message_window(title, message):
     window = tk.Tk()
     window.title(title)
@@ -59,6 +37,39 @@ def show_error_window(message):
 
 def show_warning_window(message):
     show_message_window("Warning", message)
+
+
+def r_result(r, rangle, last_mod):
+    wind = tk.Tk()
+    wind.title("RESULT")
+
+    r_formatted = "{:.3f}".format(r)
+    rangle_formatted = "{:.3f}".format(rangle)
+    last_mod_formatted = "{:.3f}".format(last_mod)
+
+    error_label = tk.Label(wind, text=f"The total = {r_formatted}", font=("Arial", 12))
+    error_label.pack()
+
+    error_label = tk.Label(wind, text=f"Theta Θ = {rangle_formatted}", font=("Arial", 12))
+    error_label.pack()
+
+    error_label = tk.Label(wind, text=f"fixed theta Θ = {last_mod_formatted}", font=("Arial", 12))
+    error_label.pack()
+
+    ok_button = tk.Button(wind, text="Done", command=wind.destroy, font=("Arial", 12))
+    ok_button.pack()
+
+    wind.mainloop()
+
+
+def draw_grid():
+    for i in range(0, canvas_height, 20):
+        color = "black" if i == canvas_height // 2 else "lightgray"
+        canvas.create_line(0, i, canvas_width, i, fill=color)
+
+    for i in range(0, canvas_width, 20):
+        color = "black" if i == canvas_width // 2 else "lightgray"
+        canvas.create_line(i, 0, i, canvas_height, fill=color)
 
 
 def draw_lines_from_center(angle, speed):
@@ -100,27 +111,63 @@ def draw_vector_r(length, angle):
     canvas.create_line(canvas_width // 2, canvas_height // 2, x_end_opposite, y_end_opposite, fill="green")
 
 
-def r_result(r, rangle, last_mod):
-    wind = tk.Tk()
-    wind.title("RESULT")
+def clear_data():
+    angle.clear()
+    speed.clear()
+    cos_vector.clear()
+    sin_vector.clear()
+    ry.clear()
+    rx.clear()
 
-    r_formatted = "{:.3f}".format(r)
-    rangle_formatted = "{:.3f}".format(rangle)
-    last_mod_formatted = "{:.3f}".format(last_mod)
+    canvas.delete("all")
+    draw_grid()
 
-    error_label = tk.Label(wind, text=f"The total = {r_formatted}", font=("Arial", 12))
-    error_label.pack()
 
-    error_label = tk.Label(wind, text=f"Theta Θ = {rangle_formatted}", font=("Arial", 12))
-    error_label.pack()
+def calculate_vector_result(angle, speed, cos_vector, sin_vector, ry, rx, vector_name_window):
+    print("Angles:", angle)
+    print("Speeds:", speed)
 
-    error_label = tk.Label(wind, text=f"fixed theta Θ = {last_mod_formatted}", font=("Arial", 12))
-    error_label.pack()
+    for i in range(len(speed)):
+        cos_value = float(speed[i]) * cos(radians(float(angle[i])))
+        sin_value = float(speed[i]) * sin(radians(float(angle[i])))
+        cos_vector.append(cos_value)
+        sin_vector.append(sin_value)
 
-    ok_button = tk.Button(wind, text="Done", command=wind.destroy, font=("Arial", 12))
-    ok_button.pack()
+    print("Cosine Vector:", cos_vector)
+    print("Sine Vector:", sin_vector)
 
-    wind.mainloop()
+    rys = sum(sin_vector)
+    rxs = sum(cos_vector)
+    ry.append(0)
+    rx.append(0)
+
+    for i in range(len(ry)):
+        if i != len(ry):
+            ry[i] += rys
+            rx[i] += rxs
+        elif i == len(ry):
+            ry.append(rys)
+            rx.append(rxs)
+
+    total_rx = sum(rx)
+    total_ry = sum(ry)
+    print("total_rx:", total_rx)
+    print("total_ry:", total_ry)
+
+    r = sqrt(total_ry ** 2 + total_rx ** 2)
+    r_angle = degrees(atan2(total_ry, total_rx))
+
+    print("\nR:", r)
+    print("Mod r_angle:", r_angle)
+
+    last_r = r_angle + 180
+    draw_vector_r(r, last_r)
+
+    print("Fixed r_angle:", last_r)
+    last_mod = last_r - 360
+
+    vector_name_window.destroy()
+    r_result(r, last_r, r_angle)
 
 
 def create_vector_name_window(num_vectors):
@@ -154,50 +201,7 @@ def create_vector_name_window(num_vectors):
         draw_lines_from_center(angle, speed)
 
         if vector_index[0] > num_vectors:
-            print("Angles:", angle)
-            print("Speeds:", speed)
-
-            for i in range(len(speed)):
-                cos_value = float(speed[i]) * cos(radians(float(angle[i])))
-                sin_value = float(speed[i]) * sin(radians(float(angle[i])))
-                cos_vector.append(cos_value)
-                sin_vector.append(sin_value)
-
-            print("Cosine Vector:", cos_vector)
-            print("Sine Vector:", sin_vector)
-
-            rys = sum(sin_vector)
-            rxs = sum(cos_vector)
-            ry.append(0)
-            rx.append(0)
-
-            for i in range(len(ry)):
-                if i != len(ry):
-                    ry[i] += rys
-                    rx[i] += rxs
-                elif i == len(ry):
-                    ry.append(rys)
-                    rx.append(rxs)
-
-            total_rx = sum(rx)
-            total_ry = sum(ry)
-            print("total_rx:", total_rx)
-            print("total_ry:", total_ry)
-
-            r = sqrt(total_ry ** 2 + total_rx ** 2)
-            r_angle = degrees(atan2(total_ry, total_rx))
-
-            print("\nR:", r)
-            print("Mod r_angle:", r_angle)
-
-            last_r = r_angle + 180
-            draw_vector_r(r, last_r)
-
-            print("Fixed r_angle:", last_r)
-            last_mod = last_r - 360
-
-            vector_name_window.destroy()
-            r_result(r, last_r, r_angle)
+            calculate_vector_result(angle, speed, cos_vector, sin_vector, ry, rx, vector_name_window)
 
     vector_name_window = tk.Tk()
     vector_name_window.title("Properties")
