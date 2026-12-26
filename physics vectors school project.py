@@ -1,5 +1,5 @@
-from math import radians, sin, cos, sqrt, atan2, degrees
 import tkinter as tk
+from math import radians, sin, cos, sqrt, atan2, degrees
 
 
 def center_window(window, width, height):
