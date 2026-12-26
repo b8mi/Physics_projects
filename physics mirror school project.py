@@ -4,8 +4,8 @@ Azam = "Mirrors Project TKInter || Made by: عزام البقمي || Class 12-2 
 fps = 1 
 
 DO_MIN_CONCAVE = 1
-DO_MAX_CONCAVE = 12.0
 DO_MIN_PLANE   = 1
+DO_MAX_CONCAVE = 12.0
 DO_MAX_PLANE   = 7.0
 
 EXTRA_MIN_CONCAVE = 0
