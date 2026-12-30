@@ -1,5 +1,5 @@
+from math import atan2, cos, degrees, radians, sin, sqrt
 import tkinter as tk
-from math import radians, sin, cos, sqrt, atan2, degrees
 
 
 def center_window(window, width, height):
@@ -16,50 +16,6 @@ def center_windows(window, width, height, x_pos, y_pos):
     x_coordinate = x_pos
     y_coordinate = screen_height - height - y_pos
     window.geometry(f"{width}x{height}+{x_coordinate}+{y_coordinate}")
-
-
-def show_message_window(title, message):
-    window = tk.Tk()
-    window.title(title)
-
-    label = tk.Label(window, text=message, font=("Arial", 12))
-    label.pack()
-
-    ok_button = tk.Button(window, text="UNDERSTOOD", command=window.destroy, font=("Arial", 12))
-    ok_button.pack()
-
-    window.mainloop()
-
-
-def show_error_window(message):
-    show_message_window("Error", message)
-
-
-def show_warning_window(message):
-    show_message_window("Warning", message)
-
-
-def r_result(r, rangle, last_mod):
-    wind = tk.Tk()
-    wind.title("RESULT")
-
-    r_formatted = "{:.3f}".format(r)
-    rangle_formatted = "{:.3f}".format(rangle)
-    last_mod_formatted = "{:.3f}".format(last_mod)
-
-    error_label = tk.Label(wind, text=f"The total = {r_formatted}", font=("Arial", 12))
-    error_label.pack()
-
-    error_label = tk.Label(wind, text=f"Theta Θ = {rangle_formatted}", font=("Arial", 12))
-    error_label.pack()
-
-    error_label = tk.Label(wind, text=f"fixed theta Θ = {last_mod_formatted}", font=("Arial", 12))
-    error_label.pack()
-
-    ok_button = tk.Button(wind, text="Done", command=wind.destroy, font=("Arial", 12))
-    ok_button.pack()
-
-    wind.mainloop()
 
 
 def draw_grid():
@@ -109,6 +65,50 @@ def draw_vector_r(length, angle):
     y_end_opposite += canvas_height // 2
 
     canvas.create_line(canvas_width // 2, canvas_height // 2, x_end_opposite, y_end_opposite, fill="green")
+
+
+def show_message_window(title, message):
+    window = tk.Tk()
+    window.title(title)
+
+    label = tk.Label(window, text=message, font=("Arial", 12))
+    label.pack()
+
+    ok_button = tk.Button(window, text="UNDERSTOOD", command=window.destroy, font=("Arial", 12))
+    ok_button.pack()
+
+    window.mainloop()
+
+
+def show_error_window(message):
+    show_message_window("Error", message)
+
+
+def show_warning_window(message):
+    show_message_window("Warning", message)
+
+
+def r_result(r, rangle, last_mod):
+    wind = tk.Tk()
+    wind.title("RESULT")
+
+    r_formatted = "{:.3f}".format(r)
+    rangle_formatted = "{:.3f}".format(rangle)
+    last_mod_formatted = "{:.3f}".format(last_mod)
+
+    error_label = tk.Label(wind, text=f"The total = {r_formatted}", font=("Arial", 12))
+    error_label.pack()
+
+    error_label = tk.Label(wind, text=f"Theta Θ = {rangle_formatted}", font=("Arial", 12))
+    error_label.pack()
+
+    error_label = tk.Label(wind, text=f"fixed theta Θ = {last_mod_formatted}", font=("Arial", 12))
+    error_label.pack()
+
+    ok_button = tk.Button(wind, text="Done", command=wind.destroy, font=("Arial", 12))
+    ok_button.pack()
+
+    wind.mainloop()
 
 
 def clear_data():
@@ -168,6 +168,24 @@ def calculate_vector_result(angle, speed, cos_vector, sin_vector, ry, rx, vector
 
     vector_name_window.destroy()
     r_result(r, last_r, r_angle)
+
+
+def submit_num_vectors():
+    num_vectors_input = entry.get()
+
+    if not num_vectors_input:
+        show_error_window("Please don't leave the number of vectors empty.")
+        return
+
+    if not num_vectors_input.isdigit():
+        show_error_window("Please enter a valid number for the number of vectors.")
+        return
+
+    num_vectors = int(num_vectors_input)
+    vector_properties_frame.pack(side="left", fill="both", expand=True)
+    coordinate_grid_frame.pack(side="right", fill="both", expand=True)
+    root.update()
+    create_vector_name_window(num_vectors)
 
 
 def create_vector_name_window(num_vectors):
@@ -230,24 +248,6 @@ def create_vector_name_window(num_vectors):
     submit_button.pack()
 
     vector_name_window.mainloop()
-
-
-def submit_num_vectors():
-    num_vectors_input = entry.get()
-
-    if not num_vectors_input:
-        show_error_window("Please don't leave the number of vectors empty.")
-        return
-
-    if not num_vectors_input.isdigit():
-        show_error_window("Please enter a valid number for the number of vectors.")
-        return
-
-    num_vectors = int(num_vectors_input)
-    vector_properties_frame.pack(side="left", fill="both", expand=True)
-    coordinate_grid_frame.pack(side="right", fill="both", expand=True)
-    root.update()
-    create_vector_name_window(num_vectors)
 
 
 def main():
